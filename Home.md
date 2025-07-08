@@ -4,10 +4,9 @@ This documentation describes the OpenNebula MCP server that provides AI assistan
 
 ## Contents
 
-* General Documentation
-* [Requirements & Platform Notes] (requirements.md)
+* [Requirements & Platform Notes](requirements.md)
 * [Release Notes](https://github.com/OpenNebula/one-mcp/releases)
 * [Configuration](configuration.md)
-* [Usage] (usage.md)
+* [Usage](usage.md)
 * [MCP Tools](mcp_tools.md)
-* [Security] (security.md)
+* [Security](security.md)
