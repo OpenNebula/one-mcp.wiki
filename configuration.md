@@ -51,6 +51,58 @@ Ensure you have the following software installed:
 
 Integrate the MCP server with your AI-powered client for seamless interaction.
 
+### MCPHost CLI
+
+[mcphost](https://github.com/mark3labs/mcphost?tab=readme-ov-file) is an open-source, command-line host application for the Model Context Protocol. It enables Large Language Models (LLMs) — including proprietary models from providers like Anthropic and open-source models via Ollama — to interact with external tools. This allows you to use the OpenNebula MCP Server directly from your terminal for powerful scripting and automation.
+
+1.  **Configure MCPHost**:
+    Create a configuration file at `~/.mcphost.yml` and add the `opennebula-mcp-server` as a local server.
+
+    ```yaml
+    # ~/.mcphost.yml
+
+    # Add the OpenNebula server to your list of MCP servers
+    mcpServers:
+      opennebula-mcp-server:
+        type: "local"
+        command: ["uv", "run", "-p", "/MY_PATH/one-mcp/.venv/bin/python", "--", "/MY_PATH/one-mcp/main.py"]
+        cwd: "/MY_PATH/one-mcp"
+        
+    # (Optional) Configure your preferred model and other settings
+    model: "anthropic:claude-sonnet-4-20250514"
+    system-prompt: "You are an expert at managing OpenNebula."
+    ```
+
+2.  **Usage and Verification**:
+    To verify that `mcphost` has successfully connected to the OpenNebula MCP Server:
+
+    1.  Start `mcphost` in interactive mode:
+        ```bash
+        mcphost
+        ```
+    2.  Inside the interactive session, run the `/servers` command:
+        ```
+        /servers
+        ```
+    3.  You should see `opennebula-mcp-server` listed as an available server. This confirms the connection is active, and you can now ask the LLM to perform tasks:
+        ```
+        > List all my OpenNebula clusters
+        ```
+
+3.  **Usage Example**:
+    Once configured, you can interact with your OpenNebula environment directly from the command line.
+
+    ```bash
+    # Run in non-interactive mode with a specific prompt
+    mcphost -p "List all my OpenNebula clusters"
+
+    # Run in interactive mode to have a chat session
+    mcphost
+
+    # Quiet mode - only output the AI response (no UI elements)
+    mcphost -p "List running VMs" --quiet
+    ```
+
 ### Cursor IDE
 
 1.  **Configure MCP Server in Cursor**:
@@ -64,12 +116,12 @@ Integrate the MCP server with your AI-powered client for seamless interaction.
           "args": [
             "run",
             "-p",
-            "/opt/one-mcp/.venv/bin/python",
+            "/MY_PATH/one-mcp/.venv/bin/python",
             "--",
-            "/opt/one-mcp/main.py"
+            "/MY_PATH/one-mcp/main.py"
           ],
           "type": "command",
-          "cwd": "/opt/one-mcp"
+          "cwd": "/MY_PATH/one-mcp"
         }
       }
     }
@@ -87,9 +139,9 @@ Integrate the MCP server with your AI-powered client for seamless interaction.
         "args": [
           "run",
           "-p",
-          "/opt/one-mcp/.venv/bin/python",
+          "/MY_PATH/one-mcp/.venv/bin/python",
           "--",
-          "/opt/one-mcp/main.py"
+          "/MY_PATH/one-mcp/main.py"
         ],
         "env": {},
         "working_directory": null,
