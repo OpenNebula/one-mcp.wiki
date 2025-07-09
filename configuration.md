@@ -1,3 +1,4 @@
+# Configuration
 ## 1. Project Installation and Setup
 
 Before using the MCP server, you need to install the necessary software and set up the project on your local machine.
