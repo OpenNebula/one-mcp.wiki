@@ -150,7 +150,39 @@ Integrate the MCP server with your AI-powered client for seamless interaction.
     }
     ```
 
-## 3. Testing Environment Configuration
+## 3. Server Configuration
+
+The OpenNebula MCP Server can be configured at runtime using command-line arguments passed within the MCP Server's configuration file. These arguments allow you to control features like write access and logging.
+
+The following arguments are available:
+
+*   `--allow-write` / `--no-allow-write`: Enables or disables "write mode," which grants the AI permission to execute mutating operations such as creating, managing, or deleting VM resources. By default, this is disabled to run the server in a safe, read-only mode.
+*   `--log-level [LEVEL]`: Sets the logging verbosity. `LEVEL` can be one of `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`. The default is `INFO`.
+*   `--log-file` / `--no-log-file`: Enables or disables logging to a file in the `log/` directory. File logging is enabled by default.
+
+### How to Apply Arguments
+
+You can add these arguments to the `command` or `args` array in your MCP client's configuration.
+
+#### **MCPHost Example (`~/.mcphost.yml`)**
+
+To enable write mode and set the log level to DEBUG:
+
+```yaml
+# ~/.mcphost.yml
+mcpServers:
+  opennebula-mcp-server:
+    type: "local"
+    command: [
+      "uv", "run", "-p", "/MY_PATH/one-mcp/.venv/bin/python", "--",
+      "/MY_PATH/one-mcp/main.py",
+      "--allow-write", # 👈
+      "--log-level", "DEBUG" # 👈
+    ]
+    cwd: "/MY_PATH/one-mcp"
+```
+
+## 4. Testing Environment Configuration
 
 Configure your environment to run the project's test suites.
 
