@@ -9,4 +9,5 @@ This documentation describes the OpenNebula MCP server that provides AI assistan
 * [Configuration](https://github.com/OpenNebula/one-mcp/wiki/configuration)
 * [Usage](https://github.com/OpenNebula/one-mcp/wiki/usage)
 * [MCP Tools](https://github.com/OpenNebula/one-mcp/wiki/mcp_tools)
+* [Known Issues](https://github.com/OpenNebula/one-mcp/wiki/known_issues)
 * [Security](security.md)
