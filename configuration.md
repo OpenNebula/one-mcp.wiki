@@ -71,7 +71,6 @@ Integrate the MCP server with your AI-powered client for seamless interaction.
         
     # (Optional) Configure your preferred model and other settings
     model: "anthropic:claude-sonnet-4-20250514"
-    system-prompt: "You are an expert at managing OpenNebula."
     ```
 
 2.  **Usage and Verification**:
