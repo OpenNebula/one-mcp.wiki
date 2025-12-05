@@ -190,6 +190,12 @@ Configure your environment to run the project's test suites.
 
 [Promptfoo](https://promptfoo.dev) is used to test the MCP Server's ability to select and use the correct tools.
 
+**⚠️ Important**: Use promptfoo version 0.117.4 for compatibility with the test suite:
+
+```bash
+npx promptfoo@0.117.4 eval -c promptfooconfig.yaml
+```
+
 1.  **Set Up Environment Variables**:
     Create an `.env` file in the project's root directory.
 
